@@ -118,6 +118,8 @@ commit-message trailer `[lint skip <func> for recipes/<name>]`.
 - `conda mambabuild recipes/<pkg>` (boa solver, fast) or `conda build` —
   native single-recipe build+test without bioconda-utils' selection/DAG logic;
   needs the channels in `.condarc` yourself and never covers the mulled stage.
+- Smoke-test a freshly built package before touching a shared env:
+  `conda create -n <pkg>-test -c local <pkg>` then run it from that env.
 - `openssl sha256 <file>` / `sha256sum` — hashes (or copy from PyPI).
 - `conda debug <recipe>` — drop into a broken build environment.
 - `conda skeleton cran <Pkg>` / `conda skeleton cpan <Dist>` — when grayskull

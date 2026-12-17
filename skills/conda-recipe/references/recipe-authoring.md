@@ -248,7 +248,9 @@ Proven pitfalls:
 - Do **not** hand-write upper bounds in `run:` — global pins come from the
   shared `conda_build_config.yaml` files (conda-forge-pinning + bioconda's
   override); new pins live there, not in individual recipes. Reference pinned
-  packages by bare name.
+  packages by bare name. Exception: an explicit `>=1.2,<2` range is
+  legitimate where upstream ABI is *known* unstable; `>=`-only floors are
+  always fine (`python >=3.9`).
 - `pin_subpackage(...)`: outputs of the *same* recipe.
   `pin_compatible(...)`: external host deps built against.
 - Library recipes should publish
@@ -278,7 +280,7 @@ the rewrite** — see `references/bioconda-ci.md` before writing any
 
 ## Naming & metadata details that cause lint churn
 
-- Name lowercase; folder must equal package name
+- Name lowercase, hyphens preferred; folder must equal package name
   (`folder_and_package_name_must_match`); `python-` prefix resolves PyPI
   name collisions (weblogo → `python-weblogo`).
 - Version PEP 386, must not start with `v` (`version_starts_with_v`).
